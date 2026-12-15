@@ -18,6 +18,17 @@ et il est hébergé gratuitement sur GitHub Pages.
 3. Choisir la branche **main** et le dossier **/ (root)**, puis **Save**.
 4. Après une à deux minutes, le site est en ligne à l'adresse ci-dessus.
 
+## Activer l'envoi du formulaire de contact
+
+Sans réglage, le formulaire fonctionne en **mode démo** : il vérifie les champs mais n'envoie rien.
+Pour recevoir les messages par e-mail (gratuit jusqu'à 50 messages par mois) :
+
+1. Créer un compte sur https://formspree.io et confirmer son adresse e-mail.
+2. Cliquer sur **+ New Form**, lui donner un nom (ex. « Contact La Mie Dorée ») et l'adresse qui recevra les messages.
+3. Copier l'adresse du formulaire, de la forme `https://formspree.io/f/abcdwxyz`.
+4. La coller dans `assets/js/config.js`, ligne `contactFormEndpoint: ""`, entre les guillemets.
+5. Au premier envoi depuis le site en ligne, Formspree demande de confirmer le formulaire par e-mail.
+
 ## Organisation des fichiers
 
 ```
@@ -32,9 +43,13 @@ assets/
     modules/               ← une fonctionnalité = un fichier
       layout.js            ← en-tête et pied de page communs
       theme.js             ← bouton mode clair / sombre
-      menu.js              ← affichage des produits
+      menu.js              ← affichage des produits, recherche et filtres
+      favorites.js         ← favoris mémorisés dans le navigateur
       gallery.js           ← galerie + visionneuse
+      map.js               ← carte interactive
+      contact-form.js      ← validation et envoi du formulaire
     main.js                ← lance tous les modules
+  vendor/leaflet/          ← bibliothèque de cartes Leaflet 1.9.4 (licence BSD-2)
 ```
 
 **Ajouter une fonctionnalité** : créer `assets/js/modules/ma-fonction.js` (sur le modèle des autres modules),
@@ -50,11 +65,11 @@ De la plus facile à la plus complexe. On coche au fur et à mesure.
 - [x] Galerie d'images avec visionneuse (clavier ← → et Échap)
 - [x] Mode sombre (suit le réglage du système, mémorisé)
 
-### Niveau 2 · Interactivité côté navigateur
-- [ ] Formulaire de contact avec validation
-- [ ] Recherche et filtres sur la carte
-- [ ] Carte interactive (plan d'accès)
-- [ ] Favoris / panier mémorisé dans le navigateur (localStorage)
+### Niveau 2 · Interactivité côté navigateur ✅
+- [x] Formulaire de contact avec validation (envoi via Formspree, voir plus bas)
+- [x] Recherche et filtres sur la carte (filtres partageables dans l'URL)
+- [x] Carte interactive (plan d'accès Leaflet + OpenStreetMap, sans clé d'API)
+- [x] Favoris mémorisés dans le navigateur (localStorage)
 
 ### Niveau 3 · Contenu dynamique
 - [ ] Données d'une API externe (ex. météo du jour)

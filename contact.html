@@ -6,6 +6,7 @@
   <title>Contact · La Mie Dorée</title>
   <meta name="description" content="Adresse, horaires et contact de La Mie Dorée.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/theme-init.js"></script>
 </head>
@@ -38,17 +39,61 @@
           </table>
         </div>
         <div>
-          <!-- Niveau 2 : formulaire de contact -->
-          <div class="placeholder">
-            <p><strong>Formulaire de contact</strong></p>
-            <p>Bientôt disponible (niveau 2 de la feuille de route).</p>
-          </div>
-          <!-- Niveau 2 : carte interactive -->
-          <div class="placeholder" style="margin-top:1.5rem">
-            <p><strong>Carte interactive</strong></p>
-            <p>Bientôt disponible (niveau 2 de la feuille de route).</p>
-          </div>
+          <h2>Nous écrire</h2>
+          <form class="form" data-contact-form novalidate>
+            <p class="form-demo" data-demo-note>Mode démo : le formulaire vérifie les champs mais n'envoie encore rien.</p>
+
+            <div class="field">
+              <label for="name">Nom *</label>
+              <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required>
+              <p class="field__error" id="name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">E-mail *</label>
+              <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+              <p class="field__error" id="email-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="subject">Sujet *</label>
+              <select id="subject" name="subject" aria-describedby="subject-error" required>
+                <option value="">Choisir…</option>
+                <option>Commande spéciale (gâteau, buffet)</option>
+                <option>Question sur un produit</option>
+                <option>Recrutement</option>
+                <option>Autre</option>
+              </select>
+              <p class="field__error" id="subject-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="5" aria-describedby="message-error" required></textarea>
+              <p class="field__error" id="message-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field field--check">
+              <input id="consent" name="consent" type="checkbox" aria-describedby="consent-error" required>
+              <label for="consent">J'accepte d'être recontacté·e au sujet de ma demande. *</label>
+              <p class="field__error" id="consent-error" aria-live="polite"></p>
+            </div>
+
+            <!-- Piège à robots : invisible pour les humains, Formspree ignore les envois qui le remplissent -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+
+            <button class="btn" type="submit">Envoyer</button>
+            <p class="form-status" data-form-status role="status" hidden></p>
+          </form>
         </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Plan d'accès</h2>
+        <p class="section__intro">Métro Voltaire (ligne 9), à 3 minutes à pied. Cliquez sur la carte pour zoomer avec la molette.</p>
+        <div class="map" data-map role="region" aria-label="Carte de l'emplacement de la boutique"></div>
       </div>
     </section>
   </main>
@@ -59,8 +104,12 @@
   <script src="assets/js/data/products.js" defer></script>
   <script src="assets/js/modules/layout.js" defer></script>
   <script src="assets/js/modules/theme.js" defer></script>
+  <script src="assets/js/modules/favorites.js" defer></script>
   <script src="assets/js/modules/menu.js" defer></script>
   <script src="assets/js/modules/gallery.js" defer></script>
+  <script src="assets/vendor/leaflet/leaflet.js" defer></script>
+  <script src="assets/js/modules/map.js" defer></script>
+  <script src="assets/js/modules/contact-form.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil · La Mie Dorée</title>
+  <meta name="description" content="Boulangerie-café artisanale à Paris : pains au levain, viennoiseries pur beurre et café de spécialité.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header data-layout="header"></header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <p class="tag">Artisan boulanger depuis 1998</p>
+          <h1>Du bon pain, chaque matin, au coin de la rue.</h1>
+          <p class="hero__lead">Pains au levain, viennoiseries pur beurre et café de spécialité, préparés sur place avec des farines locales.</p>
+          <div class="hero__actions">
+            <a class="btn" href="carte.html">Voir la carte</a>
+            <a class="btn btn--ghost" href="contact.html">Nous trouver</a>
+          </div>
+        </div>
+        <img class="hero__visual" src="assets/img/galerie/croissant.svg" alt="Un croissant doré">
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="features">
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">🌾</div>
+            <h3>Farines locales</h3>
+            <p>Nos farines viennent de moulins à moins de 150 km.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">⏳</div>
+            <h3>Fermentation lente</h3>
+            <p>24 heures de repos pour une mie parfumée et digeste.</p>
+          </div>
+          <div class="feature">
+            <div class="feature__icon" aria-hidden="true">☕</div>
+            <h3>Coin café</h3>
+            <p>Installez-vous avec un café et une viennoiserie tiède.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Nos incontournables</h2>
+        <p class="section__intro">Les produits que nos clients redemandent chaque jour.</p>
+        <div data-products data-limit="3"></div>
+        <p style="margin-top:2rem"><a class="btn btn--ghost" href="carte.html">Toute la carte</a></p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>En images</h2>
+        <p class="section__intro">Un aperçu du fournil et de la boutique.</p>
+        <div data-gallery data-limit="4"></div>
+        <p style="margin-top:2rem"><a class="btn btn--ghost" href="galerie.html">Toute la galerie</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer data-layout="footer"></footer>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/data/products.js" defer></script>
+  <script src="assets/js/modules/layout.js" defer></script>
+  <script src="assets/js/modules/theme.js" defer></script>
+  <script src="assets/js/modules/menu.js" defer></script>
+  <script src="assets/js/modules/gallery.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

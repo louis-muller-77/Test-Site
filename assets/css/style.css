@@ -500,6 +500,198 @@ img {
 
 .menu-category { margin-bottom: 3rem; }
 
+
+/* Niveau 2 : recherche, filtres et favoris --------------------------------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.search {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  padding: 0.75rem 0;
+  outline: none;
+}
+
+.search:focus-within {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.badge {
+  min-width: 1.4em;
+  padding: 0 0.4em;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.toolbar__count {
+  width: 100%;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.card__media {
+  position: relative;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+
+.fav-btn:hover { transform: scale(1.12); }
+
+/* Niveau 2 : formulaire de contact ------------------------------------------ */
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea { resize: vertical; }
+
+.field [aria-invalid="true"] {
+  border-color: #d64545;
+}
+
+.field__error {
+  color: #d64545;
+  font-size: 0.875rem;
+  margin: 0.3rem 0 0;
+  min-height: 1.2em;
+}
+
+.field--check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.6rem;
+  align-items: start;
+}
+
+.field--check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2rem;
+}
+
+.field--check label { font-weight: normal; margin: 0; }
+.field--check .field__error { grid-column: 1 / -1; }
+
+.form .btn { justify-self: start; }
+.form .btn:disabled { opacity: 0.6; cursor: wait; }
+
+.form-demo {
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  font-size: 0.9rem;
+}
+
+.form-status {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+}
+
+.form-status--success {
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  color: var(--color-accent);
+}
+
+.form-status--error {
+  background: rgba(214, 69, 69, 0.12);
+  color: #d64545;
+}
+
+/* Niveau 2 : carte interactive ---------------------------------------------- */
+.map {
+  height: 420px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+  z-index: 0;
+}
+
+:root[data-theme="dark"] .map .leaflet-tile-pane {
+  filter: brightness(0.75) contrast(1.1) saturate(0.8);
+}
+
 /* 6. Responsive ------------------------------------------------------------ */
 @media (max-width: 860px) {
   .hero__inner,

@@ -25,4 +25,12 @@ Site.config = {
     { label: "À propos", href: "a-propos.html" },
     { label: "Contact", href: "contact.html" },
   ],
+
+  // Position de la boutique sur la carte interactive (latitude, longitude).
+  location: { lat: 48.8589, lng: 2.3792, zoom: 16 },
+
+  // Formulaire de contact : adresse fournie par Formspree (https://formspree.io),
+  // de la forme "https://formspree.io/f/xxxxxxxx".
+  // Tant qu'elle est vide, le formulaire fonctionne en mode démo (rien n'est envoyé).
+  contactFormEndpoint: "",
 };
